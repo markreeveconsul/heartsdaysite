@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>VDAY.HTML</title>
+</head>
+<body>
+
+
+<div class="floating-hearts"></div>
+<div class="floating-rose-container"></div>
+
+<div class="wrapper">
+    <div class="envelope-container" onclick="openLetter()">
+        <div class="hover-hearts"></div>
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="message"> 💗View Message💗</div>
+        </div>
+    </div>
+
+    <div id="letter" class="letter-paper hidden">
+        <h2>❤️❤️❤️</h2>
+        <p>
+            Happy valentines Day to my very pretty and my most cherished and loved person in my whole life.
+            I just wanna say that I love you and I always have, ever since the very first day that I met you.
+            My Love I want you to know that I will always choose to love you even in bad days, always remember that I 
+            am here to love and support you in every possible ways I can think of. I always appreciated the efforts that
+            you've put into our relationship even the minimal one's, I have always appreciated everything because I know that 
+            appreciating a loved one's effort is very important and I can never not appreciate any effort that you do for us.
+            My Love I hope that you will enjoy this day to heart's content even if wala ta nagka kuyog karun and I have no physical 
+            gifts na mahatag nimo karun, I promise that mo bawi ko nimo sunod MY Love. 
+            Again Happy valentines Day to the Love of My life, and I Love You so much always and in all kinds of ways. Mwuah!!!🥰❤️❤️❤️
+        </p>
+    </div>
+
+
+    <img id="scrollArrow" class="scroll-down-arrow hidden" src="arrow2.png" alt="Scroll Down">
+
+    <div id="valentineSection" class="valentine-section hidden" style="text-align:center;">
+        <h1 style = "font-family: 'Courier New', Courier, monospace;">Will you be my Valentine My Love?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes 💖</button>
+            <button id="noBtn">No 🙁</button>
+        </div>
+    </div>
+<div id="tulipContainer" class="hidden">
+    <img id="tulipImage" src="tulips.png" class="tulip-image" alt="Tulips">
+    <div id="finalMessage" class="final-message hidden">
+        Thanks for being my Valentine My Love! I Love You Very Much!😊💗
+    </div>
+</div>
+
+
+
+
+<script>
+
+const envelopeContainer = document.querySelector(".envelope-container");
+const hoverHeartsContainer = document.querySelector(".envelope-container .hover-hearts"); 
+let hoverInterval;
+const heartEmojis = ["💖","💘","💕","💗","❤️"];
+
+
+envelopeContainer.addEventListener("mouseenter", () => {
+    hoverInterval = setInterval(() => {
+        const rect = envelopeContainer.getBoundingClientRect();
+        const heart = document.createElement("div");
+        heart.classList.add("hover-heart");
+        heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        heart.style.left = Math.random() * rect.width + "px";
+        heart.style.top = Math.random() * rect.height + "px";
+        heart.style.fontSize = (12 + Math.random() * 20) + "px";
+        hoverHeartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }, 150);
+});
+
+envelopeContainer.addEventListener("mouseleave", () => {
+    clearInterval(hoverInterval);
+});
+
+
+const heartsContainer = document.querySelector('.floating-hearts');
+setInterval(() => {
+    const loveText = document.createElement("div");
+    loveText.innerText = "💖Love💖";
+    loveText.style.position = "absolute";
+    loveText.style.left = Math.random() * 100 + "vw";
+    loveText.style.top = Math.random() * 100 + "vh";
+    loveText.style.fontSize = (14 + Math.random() * 18) + "px";
+    loveText.style.color = "#ff4d6d";
+    loveText.style.fontWeight = "bold";
+    loveText.style.textShadow = "0 2px 5px rgba(0,0,0,0.5)";
+    loveText.style.pointerEvents = "none";
+    loveText.style.animation = "floatUp 6s linear forwards";
+    heartsContainer.appendChild(loveText);
+    setTimeout(() => loveText.remove(), 6000);
+}, 500);
+
+
+const roseContainer = document.querySelector(".floating-rose-container");
+setInterval(() => {
+    const rose = document.createElement("img");
+    rose.src = "roses.png"; 
+    rose.classList.add("rose");
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.width = (40 + Math.random() * 40) + "px";
+    rose.style.position = "absolute";
+    rose.style.bottom = "0";
+    rose.style.animation = `floatUp ${5 + Math.random() * 5}s linear forwards`;
+    roseContainer.appendChild(rose);
+    setTimeout(() => rose.remove(), 10000);
+}, 800);
+
+
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+let yesSize = 18;
+let noClickCount = 0;
+
+noBtn.addEventListener('click', () => {
+    noClickCount++;
+    yesSize += 10;
+    yesBtn.style.fontSize = yesSize + 'px';
+    yesBtn.style.padding = (15 + yesSize / 3) + 'px ' + (30 + yesSize / 2) + 'px';
+    if (noClickCount >= 2) { noBtn.style.display = "none"; }
+});
+
+
+function openLetter() {
+   
+    document.querySelector(".envelope-container").style.display = "none";
+
+
+    const letter = document.getElementById("letter");
+    letter.classList.remove("hidden");
+
+    
+    const scrollArrow = document.getElementById("scrollArrow");
+    scrollArrow.classList.remove("hidden");
+
+   
+    scrollArrow.addEventListener("click", () => {
+        const valentineSection = document.getElementById("valentineSection");
+        valentineSection.classList.remove("hidden");
+
+      
+        valentineSection.scrollIntoView({ behavior: "smooth" });
+    });
+    
+
+yesBtn.addEventListener('click', () => {
+    // Hide previous sections
+    document.getElementById("letter").style.display = "none";
+    document.getElementById("valentineSection").style.display = "none";
+    document.getElementById("scrollArrow").style.display = "none";
+
+    const tulipContainer = document.getElementById("tulipContainer");
+    const tulipImage = document.getElementById("tulipImage");
+    const finalMessage = document.getElementById("finalMessage");
+
+    // Show tulip container
+    tulipContainer.classList.remove("hidden");
+
+    // Animate tulip from bottom to center smoothly
+    tulipImage.style.transform = "translate(-50%, 100vh) scale(0.8)";
+    tulipImage.style.opacity = "0";
+
+    setTimeout(() => {
+        tulipImage.style.transition = "all 1.2s ease";
+        tulipImage.style.transform = "translate(-50%, 0) scale(1)";
+        tulipImage.style.opacity = "1";
+    }, 50);
+
+    // Animate final message sliding up slightly later
+    finalMessage.style.transform = "translateY(60px)";
+    finalMessage.style.opacity = "0";
+    finalMessage.classList.remove("hidden");
+
+    setTimeout(() => {
+        finalMessage.style.transition = "all 1.2s ease";
+        finalMessage.style.transform = "translateY(0)";
+        finalMessage.style.opacity = "1";
+    }, 1200);
+});
+
+
+const bigTulip = document.querySelector('#tulipContainer .tulip-image');
+
+let floatingTulipInterval;
+
+bigTulip.addEventListener('mouseenter', () => {
+    
+    floatingTulipInterval = setInterval(() => {
+        const tulip = document.createElement('img');
+        tulip.src = 'tulip2.png'; 
+        tulip.classList.add('floating-tulip');
+
+        
+        const xOffset = (Math.random() - 0.5) * 400; 
+        const yOffset = (Math.random() - 0.5) * 400; 
+        tulip.style.setProperty('--x', `${xOffset}px`);
+        tulip.style.setProperty('--y', `${yOffset}px`);
+
+        
+        const rect = bigTulip.getBoundingClientRect();
+        tulip.style.left = `${rect.left + rect.width / 2}px`;
+        tulip.style.top = `${rect.top + rect.height / 2}px`;
+
+        document.body.appendChild(tulip);
+
+        
+        setTimeout(() => {
+            tulip.remove();
+        }, 4000);
+    }, 300); 
+});
+
+bigTulip.addEventListener('mouseleave', () => {
+    clearInterval(floatingTulipInterval);
+});
+const finalMessage = document.getElementById("finalMessage");
+let loveInterval;
+
+finalMessage.addEventListener('mouseenter', () => {
+    loveInterval = setInterval(() => {
+        const love = document.createElement('div');
+        love.classList.add('hover-love');
+        love.innerText = "I LOVE YOU!";
+
+        const xOffset = (Math.random() - 0.5) * 400; // random horizontal
+        const yOffset = (Math.random() - 0.5) * 300; // random vertical
+        love.style.setProperty('--x', `${xOffset}px`);
+        love.style.setProperty('--y', `${yOffset}px`);
+
+        const rect = finalMessage.getBoundingClientRect();
+        love.style.left = `${rect.left + rect.width/2}px`;
+        love.style.top = `${rect.top + rect.height/2}px`;
+
+        document.body.appendChild(love);
+
+        setTimeout(() => love.remove(), 3000); // remove after animation
+    }, 300);
+});
+
+finalMessage.addEventListener('mouseleave', () => {
+    clearInterval(loveInterval);
+});
+
+
+
+}
+</script>
+</body>
+</html>
